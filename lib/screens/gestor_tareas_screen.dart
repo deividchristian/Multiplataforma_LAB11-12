@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:seccion_a_app/screens/registro_usuario_screen.dart';
 
 class GestorTareasScreen extends StatelessWidget {
@@ -6,8 +6,9 @@ class GestorTareasScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
+    return CupertinoPageScaffold(
+      backgroundColor: const Color(0xFF0F172A),
+      child: Center(
         child: Padding(
           padding: const EdgeInsets.all(30.0),
           child: Column(
@@ -26,26 +27,52 @@ class GestorTareasScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: const Icon(Icons.biotech, size: 90, color: Color(0xFF00E5FF)),
+                child: const Icon(
+                  CupertinoIcons.desktopcomputer, 
+                  size: 90, 
+                  color: Color(0xFF00E5FF)
+                ),
               ),
               const SizedBox(height: 40),
               const Text(
                 'TECSUP',
-                style: TextStyle(fontSize: 40, fontWeight: FontWeight.w900, letterSpacing: 5, color: Colors.white),
+                style: TextStyle(
+                  fontSize: 40, 
+                  fontWeight: FontWeight.w900, 
+                  letterSpacing: 5, 
+                  color: CupertinoColors.white
+                ),
               ),
               const Text(
                 'PORTAL TECNOLÓGICO',
-                style: TextStyle(fontSize: 14, letterSpacing: 3, color: Color(0xFF00E5FF)),
+                style: TextStyle(
+                  fontSize: 14, 
+                  letterSpacing: 3, 
+                  color: Color(0xFF00E5FF)
+                ),
               ),
               const SizedBox(height: 80),
               SizedBox(
                 width: double.infinity,
                 height: 60,
-                child: ElevatedButton(
+                child: CupertinoButton.filled(
+                  borderRadius: BorderRadius.circular(15),
                   onPressed: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => const RegistroUsuarioScreen()));
+                    Navigator.push(
+                      context, 
+                      CupertinoPageRoute(
+                        builder: (context) => const RegistroUsuarioScreen()
+                      )
+                    );
                   },
-                  child: const Text('ACCEDER AL SISTEMA'),
+                  child: const Text(
+                    'ACCEDER AL SISTEMA',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold, 
+                      letterSpacing: 1, 
+                      color: Color(0xFF0F172A)
+                    ),
+                  ),
                 ),
               ),
             ],
